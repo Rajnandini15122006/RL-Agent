@@ -1,0 +1,14 @@
+# Docker Sandbox & Security Isolation Configuration (Sections 8, 11, 19)
+image: coding-rl-sandbox:python3.12
+dockerfile: sandbox/Dockerfile.python
+network_disabled: true
+read_only_root: true
+drop_all_capabilities: true
+no_new_privileges: true
+memory_limit: "256m"
+cpus: "1.0"
+pids_limit: 32
+timeout_seconds: 5.0
+tmpfs_size: "32m"
+user: "65534:65534"  # nobody
+allow_unsafe_host_fallback: false

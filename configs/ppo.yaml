@@ -1,0 +1,48 @@
+# PPO Training Configuration (Sections 12, 18, 20)
+seed: 20260515
+experiment_name: ppo_shaped_default
+
+model:
+  name_or_path: Qwen/Qwen2.5-Coder-0.5B-Instruct
+  revision: main
+  dtype: float32  # Use bfloat16 on Ampere+ CUDA GPUs
+  trust_remote_code: false
+  use_lora: false
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+
+generation:
+  max_prompt_length: 1024
+  max_new_tokens: 384
+  temperature: 0.7
+  top_p: 0.95
+  do_sample: true
+
+ppo:
+  num_epochs: 4
+  rollout_batch_size: 8
+  mini_batch_size: 4
+  ppo_epochs: 2
+  learning_rate: 1.0e-5
+  value_learning_rate: 5.0e-5
+  gamma: 1.0
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  value_clip_epsilon: 0.2
+  value_loss_coef: 0.5
+  entropy_coef: 0.01
+  kl_coef: 0.05
+  target_kl: 0.15
+  max_grad_norm: 1.0
+
+reward_config: configs/reward.yaml
+sandbox_config: configs/sandbox.yaml
+benchmark_config: configs/benchmark.yaml
+
+training:
+  train_split: train
+  val_split: val
+  eval_every_steps: 5
+  save_every_steps: 10
+  output_dir: runs/ppo

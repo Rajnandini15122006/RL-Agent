@@ -1,0 +1,22 @@
+# Benchmark & Leakage Configuration (Sections 4, 20)
+benchmark_version: "1.0.0"
+root_dir: benchmarks
+splits:
+  train: benchmarks/train/tasks.jsonl
+  val: benchmarks/val/tasks.jsonl
+  test: benchmarks/test/tasks.jsonl
+
+categories:
+  - function_implementation
+  - debugging
+  - algorithmic
+  - data_processing
+  - edge_case
+
+difficulties:
+  - easy
+  - medium
+  - hard
+
+dedup:
+  near_duplicate_jaccard_threshold: 0.85
